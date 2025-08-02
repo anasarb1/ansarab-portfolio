@@ -1,0 +1,298 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  /* Use a modern system font stack for a clean, professional look */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+    Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  line-height: 1.6;
+  background-color: #ffffff;
+  color: #333333;
+}
+
+/* Container helper for consistent width */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+/* Header styles */
+.site-title {
+  font-size: 2rem;
+  font-weight: bold;
+}
+.tagline {
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  opacity: 0.8;
+}
+/* Header now uses a light background with a subtle shadow */
+header {
+  background-color: #ffffff;
+  color: #0f4c81;
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+nav {
+  margin-top: 0.5rem;
+}
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+/* Navigation links are dark blue by default */
+.nav-list a {
+  color: #0f4c81;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  transition: color 0.2s ease;
+}
+.nav-list a:hover {
+  color: #2e7cb3;
+}
+
+/* Hero Section */
+.hero {
+  /* Soft gradient background reminiscent of modern portfolios */
+  background: linear-gradient(135deg, #e6f0fa 0%, #f5e8ff 100%);
+  padding: 5rem 0;
+  text-align: center;
+}
+.hero h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #0f4c81;
+}
+.hero p {
+  max-width: 700px;
+  margin: 0.5rem auto 2rem;
+}
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+.btn.primary {
+  background: #6c63ff;
+  color: #ffffff;
+}
+.btn.primary:hover {
+  background: #554bf6;
+}
+.btn.secondary {
+  background-color: transparent;
+  color: #6c63ff;
+  border: 2px solid #6c63ff;
+}
+.btn.secondary:hover {
+  background-color: rgba(108, 99, 255, 0.1);
+}
+
+/* Sections */
+.section {
+  padding: 4rem 0;
+}
+.bg-light {
+  background-color: #f5f7fa;
+}
+
+.section h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #6c63ff;
+  text-align: center;
+}
+
+/* Experience Section */
+.experience-item {
+  margin-bottom: 2rem;
+}
+.experience-item h3 {
+  font-size: 1.25rem;
+  color: #6c63ff;
+  margin-bottom: 0.3rem;
+}
+.experience-item .meta {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 0.5rem;
+}
+.experience-item ul {
+  list-style: disc inside;
+  padding-left: 1rem;
+}
+.experience-item ul li {
+  margin-bottom: 0.5rem;
+}
+
+/* Projects Section */
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* 3D flip cards for projects */
+.project-card {
+  perspective: 1000px;
+  cursor: pointer;
+  /* Set a fixed height so cards remain consistent and 3D flip works */
+  height: 240px;
+}
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+.project-card:hover .card-inner,
+.project-card:focus-within .card-inner {
+  transform: rotateY(180deg);
+}
+.card-face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  backface-visibility: hidden;
+}
+.card-face h3 {
+  font-size: 1.2rem;
+  color: #6c63ff;
+  margin-bottom: 0.5rem;
+}
+.card-face .tech {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #555;
+  margin-bottom: 0.5rem;
+}
+.card-face.card-back {
+  transform: rotateY(180deg);
+}
+
+.github-heading {
+  margin-top: 3rem;
+  font-size: 1.5rem;
+  color: #0f4c81;
+  text-align: center;
+}
+.github-projects {
+  margin-top: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.github-projects .repo-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  padding: 0.75rem;
+  background-color: #fafafa;
+}
+.github-projects .repo-card a {
+  color: #0f4c81;
+  font-weight: bold;
+  text-decoration: none;
+}
+.github-projects .repo-card p {
+  font-size: 0.85rem;
+  margin-top: 0.3rem;
+  color: #555;
+}
+
+/* Skills Section */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+.skills-grid h4 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: #6c63ff;
+}
+.skills-grid ul {
+  list-style: disc inside;
+}
+.skills-grid ul li {
+  margin-bottom: 0.4rem;
+}
+
+/* Education Section */
+.education-item {
+  margin-bottom: 2rem;
+}
+.education-item h3 {
+  font-size: 1.2rem;
+  color: #6c63ff;
+  margin-bottom: 0.2rem;
+}
+.education-item .meta {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* Contact Section */
+.contact-list {
+  list-style: none;
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.contact-list a {
+  color: #0f4c81;
+  text-decoration: none;
+}
+.contact-list a:hover {
+  text-decoration: underline;
+}
+
+/* Footer */
+footer {
+  background-color: #0f4c81;
+  color: #ffffff;
+  text-align: center;
+  padding: 1rem 0;
+}
+footer p {
+  font-size: 0.9rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .hero h2 {
+    font-size: 2rem;
+  }
+  .nav-list {
+    flex-direction: column;
+    align-items: center;
+  }
+}
